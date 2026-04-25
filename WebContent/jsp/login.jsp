@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html>
+
 <head>
     <meta charset="UTF-8">
     <title>Login - Group Expense Splitter</title>
@@ -10,45 +11,43 @@
 
 <body class="bg-light">
 
-<div class="container d-flex justify-content-center align-items-center" style="height: 100vh;">
+    <div class="container d-flex justify-content-center align-items-center" style="height: 100vh;">
 
-    <div class="card shadow p-4" style="width: 400px;">
-        
-        <h3 class="text-center mb-4">Login</h3>
+        <div class="card shadow p-4" style="width: 400px;">
 
-        <!-- Error Message -->
-        <%
-            String error = (String) request.getAttribute("error");
-            if (error != null) {
-        %>
-            <div class="alert alert-danger"><%= error %></div>
-        <%
-            }
-        %>
+            <h3 class="text-center mb-4">Login</h3>
 
-        <form action="../login" method="post">
+            <!-- Error Message -->
+            <% String error=(String) request.getAttribute("error"); if (error !=null) { %>
+                <div class="alert alert-danger">
+                    <%= error %>
+                </div>
+                <% } %>
 
-            <div class="mb-3">
-                <label class="form-label">Email</label>
-                <input type="email" name="email" class="form-control" required>
-            </div>
+                    <form action="../login" method="post">
 
-            <div class="mb-3">
-                <label class="form-label">Password</label>
-                <input type="password" name="password" class="form-control" required>
-            </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" name="email" class="form-control" required>
+                        </div>
 
-            <button type="submit" class="btn btn-primary w-100">Login</button>
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password" name="password" class="form-control" required>
+                        </div>
 
-        </form>
+                        <button type="submit" class="btn btn-primary w-100">Login</button>
 
-        <div class="text-center mt-3">
-            <a href="register.jsp">Create an account</a>
+                    </form>
+
+                    <div class="text-center mt-3">
+                        <a href="register.jsp">Create an account</a>
+                    </div>
+
         </div>
 
     </div>
 
-</div>
-
 </body>
+
 </html>

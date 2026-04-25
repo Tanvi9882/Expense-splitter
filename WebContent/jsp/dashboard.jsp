@@ -1,83 +1,58 @@
 <%@ page session="true" %>
-<%@ page import="java.util.List" %>
+    <%@ page import="java.util.List" %>
 
-<!DOCTYPE html>
-<html>
-<head>
-    <meta charset="UTF-8">
-    <title>Dashboard - Group Expense Splitter</title>
+        <!DOCTYPE html>
+        <html>
 
-    <!-- Bootstrap CSS -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
+        <head>
+            <meta charset="UTF-8">
+            <title>Create Group - Group Expense Splitter</title>
 
-<body class="bg-light">
+            <!-- Bootstrap CSS -->
+            <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+        </head>
 
-<div class="container mt-4">
+        <body class="bg-light">
 
-    <!-- Header -->
-    <div class="d-flex justify-content-between align-items-center mb-4">
-        <h3>Welcome ${sessionScope.userName}</h3>
-        <a href="logout" class="btn btn-outline-danger btn-sm">Logout</a>
-    </div>
+            <div class="container d-flex justify-content-center align-items-center" style="height: 100vh;">
 
-    <!-- Action Buttons -->
-    <div class="mb-4">
-        <a href="<%= request.getContextPath() %>/jsp/create-group.jsp" class="btn btn-success me-2">
-            Create Group
-        </a>
+                <div class="card shadow p-4" style="width: 400px;">
 
-        <a href="<%= request.getContextPath() %>/jsp/join-group.jsp" class="btn btn-primary">
-            Join Group
-        </a>
-    </div>
+                    <h3 class="text-center mb-4">Create Group</h3>
 
-    <!-- Groups Section -->
-    <h5 class="mb-3">Your Groups</h5>
+                    <!-- Error Message -->
+                    <% String error=(String) request.getAttribute("error"); if (error !=null) { %>
+                        <div class="alert alert-danger">
+                            <%= error %>
+                        </div>
+                        <% } %>
 
-    <div class="row">
+                            <!-- Success Message -->
+                            <% String success=(String) request.getAttribute("success"); if (success !=null) { %>
+                                <div class="alert alert-success">
+                                    <%= success %>
+                                </div>
+                                <% } %>
 
-<%
-    List<String[]> groups = (List<String[]>) request.getAttribute("groups");
+                                    <form action="../createGroup" method="post">
 
-    if (groups != null && !groups.isEmpty()) {
-        for (String[] g : groups) {
-%>
+                                        <div class="mb-3">
+                                            <label class="form-label">Group Name</label>
+                                            <input type="text" name="groupName" class="form-control" required>
+                                        </div>
 
-        <div class="col-md-4">
-            <div class="card shadow-sm mb-4">
-                <div class="card-body">
+                                        <button type="submit" class="btn btn-success w-100">Create Group</button>
 
-                    <h5 class="card-title"><%= g[1] %></h5>
-                    <p class="text-muted">Code: <%= g[2] %></p>
+                                    </form>
 
-                    <a href="<%= request.getContextPath() %>/group?groupId=<%= g[0] %>"
-                       class="btn btn-primary btn-sm">
-                        Open Group
-                    </a>
+                                    <div class="text-center mt-3">
+                                        <a href="../dashboard">Back to Dashboard</a>
+                                    </div>
 
                 </div>
+
             </div>
-        </div>
 
-<%
-        }
-    } else {
-%>
+        </body>
 
-        <div class="col-12">
-            <div class="alert alert-secondary">
-                No groups yet. Create or join a group to get started.
-            </div>
-        </div>
-
-<%
-    }
-%>
-
-    </div>
-
-</div>
-
-</body>
-</html>
+        </html>

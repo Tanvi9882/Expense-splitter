@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html>
+
 <head>
     <meta charset="UTF-8">
     <title>Join Group - Group Expense Splitter</title>
@@ -10,50 +11,45 @@
 
 <body class="bg-light">
 
-<div class="container d-flex justify-content-center align-items-center" style="height: 100vh;">
+    <div class="container d-flex justify-content-center align-items-center" style="height: 100vh;">
 
-    <div class="card shadow p-4" style="width: 400px;">
-        
-        <h3 class="text-center mb-4">Join Group</h3>
+        <div class="card shadow p-4" style="width: 400px;">
 
-        <!-- Error Message -->
-        <%
-            String error = (String) request.getAttribute("error");
-            if (error != null) {
-        %>
-            <div class="alert alert-danger"><%= error %></div>
-        <%
-            }
-        %>
+            <h3 class="text-center mb-4">Join Group</h3>
 
-        <!-- Success Message -->
-        <%
-            String success = (String) request.getAttribute("success");
-            if (success != null) {
-        %>
-            <div class="alert alert-success"><%= success %></div>
-        <%
-            }
-        %>
+            <!-- Error Message -->
+            <% String error=(String) request.getAttribute("error"); if (error !=null) { %>
+                <div class="alert alert-danger">
+                    <%= error %>
+                </div>
+                <% } %>
 
-        <form action="../joinGroup" method="post">
+                    <!-- Success Message -->
+                    <% String success=(String) request.getAttribute("success"); if (success !=null) { %>
+                        <div class="alert alert-success">
+                            <%= success %>
+                        </div>
+                        <% } %>
 
-            <div class="mb-3">
-                <label class="form-label">Group Code</label>
-                <input type="text" name="groupCode" class="form-control" required>
-            </div>
+                            <form action="../joinGroup" method="post">
 
-            <button type="submit" class="btn btn-primary w-100">Join Group</button>
+                                <div class="mb-3">
+                                    <label class="form-label">Group Code</label>
+                                    <input type="text" name="groupCode" class="form-control" required>
+                                </div>
 
-        </form>
+                                <button type="submit" class="btn btn-primary w-100">Join Group</button>
 
-        <div class="text-center mt-3">
-            <a href="../dashboard">Back to Dashboard</a>
+                            </form>
+
+                            <div class="text-center mt-3">
+                                <a href="../dashboard">Back to Dashboard</a>
+                            </div>
+
         </div>
 
     </div>
 
-</div>
-
 </body>
+
 </html>
