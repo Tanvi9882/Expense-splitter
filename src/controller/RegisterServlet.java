@@ -34,6 +34,7 @@ public class RegisterServlet extends HttpServlet {
 
         } catch (Exception e) {
             e.printStackTrace();
+            res.getWriter().println("DATABASE ERROR: " + e.getMessage());
         }
     }
 }
